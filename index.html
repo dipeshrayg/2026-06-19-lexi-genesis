@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexi Genesis - Intelligent Contract Review</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.socket.io/4.7.1/socket.io.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <h1>Lexi Genesis</h1>
+        </div>
+    </header>
+
+    <main>
+        <section id="upload-section">
+            <h2>Upload a Contract</h2>
+            <p>Upload a contract document to generate an intelligent analysis and start collaborating.</p>
+            <input type="file" id="contract-file" accept=".pdf,.doc,.docx" aria-label="Upload Contract File">
+            <button id="upload-btn" disabled>Analyze Contract</button>
+            <div id="file-status" class="hidden" aria-live="polite">File Uploaded: <span id="uploaded-file-name"></span></div>
+            <div id="error-message" class="hidden" role="alert"></div>
+        </section>
+
+        <section id="analysis-results" class="hidden">
+            <h2>Analysis Results</h2>
+            <div id="results-container">
+                <p>No analysis results available yet. Please upload a contract to begin analysis.</p>
+            </div>
+        </section>
+
+        <section id="collaboration-tool" class="hidden">
+            <h2>Collaboration Tool</h2>
+            <div id="collaboration-container">
+                <p>Collaborate with your team in real-time to edit and refine the contract.</p>
+                <textarea id="collaboration-editor" placeholder="Edit the contract here..." rows="10" aria-label="Contract Editor"></textarea>
+                <div id="collaboration-status" role="status">Waiting for collaborators...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Lexi Genesis. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
